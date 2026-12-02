@@ -1,1 +1,13 @@
-# Comprehensive_Exam
+### Q1.1 Current and proposed screening sequence
+
+ "What is the current screening sequence, and what will the new one be?"
+
+**My answer** 
+
+**The current sequence.** In most newborn hearing screening programmes, the baby is tested in the hospital in the first days after birth. The first test is usually otoacoustic emissions (OAE). A small probe in the ear canal plays sounds and records the very faint sounds that a healthy inner ear sends back. If the baby fails, the test is often repeated, and if the baby fails again, an automated auditory brainstem response (AABR) test is done with electrodes on the baby's head. AABR gives fewer false positives, but it is more expensive and takes more time. The goal is screening by 1 month, diagnosis by 3 months and treatment by 6 months.
+
+**The problem with it.** The main problem, is false positives. In the first days of life the ear canal and middle ear often still contain vernix, mesenchyme and amniotic fluid. This blocks some of the sound on its way to the inner ear and on its way back. So a baby with a perfectly normal inner ear can fail the OAE test. OAE cannot tell us why the response is missing: it cannot separate a temporary middle-ear problem from a permanent inner-ear problem. Even good programmes refer about 2 % of babies, but only about 2 in 1000 actually have a permanent hearing loss. That means roughly ten babies are sent for follow-up for every true case, which causes a lot of stress for parents and puts pressure on diagnostic audiology.
+
+**The proposed sequence.** The idea is not to replace OAE, but to add information about the middle ear to the same screening visit. With the same kind of ear probe, we can also measure acoustic immittance or tympanometry, which describes how the ear canal and middle ear respond to sound and pressure. This measurement is fast and cheap, but in newborns it is very hard to interpret. Here a trained neural network would read the measurement and estimate the state of the middle ear, for example whether there is fluid. If the middle ear seems blocked, the device can adjust the OAE pass or fail decision instead of referring the baby. The screener would use the device almost the same way as today, but the result would be more reliable, with fewer false positives and without missing real hearing loss.
+
+**Where my work fits.** My part is the inference step in the middle of this chain. I am working on how to go from a measured immittance curve to the properties of the middle ear behind it, as a probability distribution and not just one number. To do this, I train neural networks on data simulated with finite-element models of the middle ear, because real labelled data from newborns are very limited. A big part of my work so far has been making this practical, because each finite-element simulation is slow, so I build surrogate models that can generate the simulated data much faster.
